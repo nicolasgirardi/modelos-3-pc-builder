@@ -62,7 +62,7 @@ function cpu_general_performance(q1: string[], qa1: string | null): number {
             weight = Math.max(weight, 20);
         }
         if (answer === "D") {
-            weight = Math.max(weight, 10);
+            weight = Math.max(weight, 8);
         }
         if (answer === "E") {
             weight = Math.max(weight, 14);

@@ -25,15 +25,15 @@ export function answersToWeights(data: URLSearchParams): Categories {
         vram: vram(answers.q1, answers.q2, answers.q3, answers.q4),
         rgb: rgb(answers.q9),
         noise: noise(answers.q8),
-        ports: ports(answers.q5),
+        ports: ports(answers.q5, answers.q1),
         wifi: wifi(answers.q7),
         ethernet: ethernet(answers.q7),
         nvme: nvme(answers.q6),
         rating: upgradable(answers.q10),
         ram_capacity: ram_capacity(answers.q1, answers.q2, answers.q3, answers.q4),
-        ram_speed: Math.floor((cpu_general_performance(answers.q1, answers.q2) + gpu_productivity_performance(answers.q1, answers.q2, answers.qgpu))/2),
+        ram_speed: Math.floor((cpu_general_performance(answers.q1, answers.q2) + cpu_gaming_performance(answers.q1, answers.q3))/2),
         storage_capacity: storage_capacity(answers.q5, answers.q3),
-        storage_speed: Math.floor((cpu_general_performance(answers.q1, answers.q2) + gpu_productivity_performance(answers.q1, answers.q2, answers.qgpu))/2),
+        storage_speed: Math.floor((cpu_general_performance(answers.q1, answers.q2) + cpu_gaming_performance(answers.q1, answers.q3))/2),
         price: price(answers.q12),
         budget: answers.q11,
         dgpu: dgpu(answers.q1, answers.qgpu)
@@ -55,9 +55,6 @@ function cpu_general_performance(q1: string[], qa1: string | null): number {
 
     }
     for (const answer of q1) {
-        if (answer === "B") {
-            weight = Math.max(weight, 2);
-        }
         if (answer === "C") {
             weight = Math.max(weight, 20);
         }
@@ -78,7 +75,7 @@ function cpu_gaming_performance(q1: string[], qb1: string[]): number {
             weight = Math.max(weight, 12);
         }
         if (answer === "B") {
-            weight = Math.max(weight, 16);
+            weight = Math.max(weight, 15);
         }
         if (answer === "C") {
             weight = Math.max(weight, 6);
@@ -265,7 +262,12 @@ function ethernet(q7: string | null): number {
     return 1
 }
 
-function ports(q5: string | null): number {
+function ports(q5: string | null, q1: string[]): number {
+    for (const answer of q1) {
+        if (answer !== "D") {
+            return 8
+        }
+    }
     if (q5 !== null) {
         if (q5 === "C") {
             return 5
@@ -339,7 +341,7 @@ function storage_capacity(q5: string | null, qb1: string[]): number {
     let weight = 1
     for (const answer of qb1) {
         if (answer === "A" || answer === "B") {
-            weight = Math.max(weight, 12);
+            weight = Math.max(weight, 13);
         }
         if (answer === "C") {
             weight = Math.max(weight, 5);

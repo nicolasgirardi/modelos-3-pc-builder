@@ -324,7 +324,7 @@ function ram_capacity(q1: string[], qa1: string | null, qb1: string[], qb2: stri
         }
     }
     for (const answer of q1) {
-        if (answer === "C" || answer === "E") {
+        if (answer === "C") {
             weight = Math.max(weight, 14);
         }
         if (answer === "D") {

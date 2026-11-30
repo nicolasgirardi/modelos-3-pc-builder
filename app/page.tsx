@@ -12,10 +12,7 @@ export default function Home() {
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              La mejor PC para tus necesidades,{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">
-              calculada con precisión
-            </span>
+              La mejor PC para tus necesidades.
             </h1>
 
             <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">

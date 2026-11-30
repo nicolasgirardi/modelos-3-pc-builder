@@ -264,8 +264,8 @@ function ethernet(q7: string | null): number {
 
 function ports(q5: string | null, q1: string[]): number {
     for (const answer of q1) {
-        if (answer !== "D") {
-            return 8
+        if (answer !== "F") {
+            return 10
         }
     }
     if (q5 !== null) {
